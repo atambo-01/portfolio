@@ -1,0 +1,4 @@
+Automation: PLC programming (Ladder, Structured Text), HMI, GRAFCET, PID tuning
+Embedded: ESP32, Arduino, sensors and actuators, MQTT, Modbus
+Software: C, Python, Linux, Git
+Design: AutoCAD, 3D modelling, detail drawings, lift plans

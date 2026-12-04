@@ -37,22 +37,42 @@
   a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   h1 { font-size: 2.1rem; line-height: 1.15; margin: 0 0 .25rem; letter-spacing: -.01em; }
   h2 { font-size: 1.25rem; margin: 2.75rem 0 .75rem; }
-  h3 { font-size: 1.05rem; margin: 0 0 .15rem; }
   p { margin: 0 0 1rem; max-width: 40rem; }
 
-  /* Title block */
-  .titleblock {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    border: 2px solid var(--line);
-    margin-bottom: 2rem;
+  /* Header Layout */
+  header {
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--soft);
   }
-  .titleblock > div { padding: .6rem .9rem; border: 1px solid var(--line); }
-  .titleblock .wide { grid-column: 1 / -1; padding: 1rem .9rem; }
-  .titleblock small { display: block; color: var(--muted); font-size: .8rem; }
-  .role { color: var(--muted); margin: 0; }
+  .role { color: var(--muted); margin: 0 0 1.25rem; font-size: 1.05rem; }
+  
+  .header-meta {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: .5rem 1.25rem;
+    margin: 0;
+    font-size: .95rem;
+    align-items: baseline;
+  }
+  .header-meta dt {
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .header-meta dd {
+    margin: 0;
+  }
+  
+  /* Space-saving horizontal flex wrap for contacts */
+  .contact-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1.5rem;
+  }
+
   @media (max-width: 34rem) {
-    .titleblock { grid-template-columns: 1fr; }
+    .header-meta { grid-template-columns: 1fr; gap: .2rem 0; }
+    .header-meta dt { margin-top: .6rem; }
     h1 { font-size: 1.7rem; }
   }
 
@@ -61,37 +81,42 @@
   .meta { color: var(--muted); font-size: .9rem; margin: 0; }
   .links { display: flex; gap: 1rem; margin-top: .35rem; font-size: .95rem; }
 
-  dl { display: grid; grid-template-columns: 9rem 1fr; gap: .5rem 1rem; margin: 0; }
-  dt { font-weight: 600; }
-  dd { margin: 0; }
-  @media (max-width: 34rem) { dl { grid-template-columns: 1fr; gap: 0; } dd { margin-bottom: .75rem; } }
+  dl.section-list { display: grid; grid-template-columns: 9rem 1fr; gap: .5rem 1rem; margin: 0; }
+  dl.section-list dt { font-weight: 600; }
+  dl.section-list dd { margin: 0; }
+  @media (max-width: 34rem) { 
+    dl.section-list { grid-template-columns: 1fr; gap: 0; } 
+    dl.section-list dd { margin-bottom: .75rem; } 
+  }
 
-  #no-projects { color: var(--muted); font-style: italic; display: none; padding: 1rem 0; border-top: 1px solid var(--soft); }
+  .empty-msg { color: var(--muted); font-style: italic; display: none; padding: .5rem 0; }
+  #no-projects { border-top: 1px solid var(--soft); padding: 1rem 0; }
+
   footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--soft); color: var(--muted); font-size: .9rem; }
 </style>
 </head>
 <body>
 <main>
 
-  <header class="titleblock">
-    <div class="wide">
-      <h1>Alexandre Tambo</h1>
-      <p class="role">Mechanical engineering student building automation and monitoring systems for machines.</p>
-    </div>
-    <div><small>Focus</small>Industrial automation, maintenance, lifting</div>
-    <div><small>Based in</small>Luanda, Angola</div>
-    <div><small>Study</small>Mechanical Engineering, ISPTEC</div>
-    <div><small>Contact</small><a href="mailto:you@example.com">you@example.com</a></div>
+  <header>
+    <h1 id="header-name">Alexandre Tambo</h1>
+    <p class="role" id="header-role">Loading...</p>
+
+    <dl class="header-meta">
+      <dt>Focus</dt><dd id="header-focus">...</dd>
+      <dt>Based in</dt><dd id="header-based">...</dd>
+      <dt>Contact</dt><dd id="header-contact" class="contact-list">...</dd>
+    </dl>
   </header>
 
   <section>
-    <p>I’m a mechanical engineering student who also writes the software for machines. I work on PLC control, sensor-based condition monitoring and lift planning, and I draw it all in CAD. I finished the 42 school software development course, so I’m comfortable in C, Linux and networking.</p>
+    <p id="header-bio">Loading bio...</p>
   </section>
 
   <section>
     <h2>Projects</h2>
 
-    <div id="no-projects">No projects available yet.</div>
+    <div id="no-projects" class="empty-msg">No projects available yet.</div>
 
     <article class="project" data-file="projects/sequence-conveyor.html">
       <h3>Sequence-controlled conveyor line</h3>
@@ -131,26 +156,14 @@
 
   <section>
     <h2>Skills</h2>
-    <dl>
-      <dt>Automation</dt><dd>PLC programming (Ladder, Structured Text), HMI, GRAFCET, PID tuning</dd>
-      <dt>Embedded</dt><dd>ESP32, Arduino, sensors and actuators, MQTT, Modbus</dd>
-      <dt>Software</dt><dd>C, Python, Linux, Git</dd>
-      <dt>Design</dt><dd>AutoCAD, 3D modelling, detail drawings, lift plans</dd>
-    </dl>
+    <dl id="skills-list" class="section-list"></dl>
+    <div id="no-skills" class="empty-msg">No skills listed yet.</div>
   </section>
 
   <section>
     <h2>Experience</h2>
-    <dl>
-      <dt>[Year – present]</dt><dd>Lifting and rigging engineer trainee at [company]. Lift planning and drawings.</dd>
-      <dt>[Year]</dt><dd>Industrial maintenance internship at [company].</dd>
-      <dt>[Year]</dt><dd>42 school, software development course completed.</dd>
-    </dl>
-  </section>
-
-  <section>
-    <h2>Contact</h2>
-    <p><a href="mailto:you@example.com">you@example.com</a> · <a href="#">LinkedIn</a> · <a href="#">GitHub</a> · <a href="#">Download CV (PDF)</a></p>
+    <dl id="experience-list" class="section-list"></dl>
+    <div id="no-experience" class="empty-msg">No experience listed yet.</div>
   </section>
 
   <footer>© 2026 Alexandre Tambo</footer>
@@ -158,6 +171,49 @@
 
 <script>
   document.addEventListener("DOMContentLoaded", async () => {
+    // Helper function to parse [Label](URL) markdown links
+    function parseMarkdownLinks(str) {
+      return str.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+    }
+
+    // 1. Load Header Info
+    try {
+      const response = await fetch("data/header.txt");
+      if (response.ok) {
+        const text = await response.text();
+        const lines = text.split("\n");
+        const headerData = { contact: [] };
+
+        for (const line of lines) {
+          const idx = line.indexOf(":");
+          if (idx !== -1) {
+            const key = line.substring(0, idx).trim().toLowerCase();
+            const val = line.substring(idx + 1).trim();
+            if (key === "contact") {
+              headerData.contact.push(val);
+            } else {
+              headerData[key] = val;
+            }
+          }
+        }
+
+        if (headerData.name) document.getElementById("header-name").textContent = headerData.name;
+        if (headerData.role) document.getElementById("header-role").textContent = headerData.role;
+        if (headerData.focus) document.getElementById("header-focus").innerHTML = parseMarkdownLinks(headerData.focus);
+        if (headerData.based) document.getElementById("header-based").innerHTML = parseMarkdownLinks(headerData.based);
+        if (headerData.study) document.getElementById("header-study").innerHTML = parseMarkdownLinks(headerData.study);
+        if (headerData.contact.length > 0) {
+          document.getElementById("header-contact").innerHTML = headerData.contact
+            .map(item => `<span>${parseMarkdownLinks(item)}</span>`)
+            .join("");
+        }
+        if (headerData.bio) document.getElementById("header-bio").textContent = headerData.bio;
+      }
+    } catch (e) {
+      // Keeps fallback text if fetch fails
+    }
+
+    // 2. Load Projects
     const projectElements = document.querySelectorAll(".project");
     let visibleCount = 0;
 
@@ -170,13 +226,49 @@
           visibleCount++;
         }
       } catch (e) {
-        // File does not exist, remains hidden
+        // File missing
       }
     }
 
     if (visibleCount === 0) {
       document.getElementById("no-projects").style.display = "block";
     }
+
+    // 3. Load Plain Text Sections (Skills & Experience)
+    async function loadPlainTextSection(url, containerId, emptyId) {
+      const container = document.getElementById(containerId);
+      const emptyMsg = document.getElementById(emptyId);
+
+      try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error("File missing");
+
+        const text = await response.text();
+        const lines = text.split("\n").map(l => l.trim()).filter(l => l.length > 0);
+
+        if (lines.length === 0) throw new Error("File empty");
+
+        let html = "";
+        for (const line of lines) {
+          const colonIndex = line.indexOf(":");
+          if (colonIndex !== -1) {
+            const key = line.substring(0, colonIndex).trim();
+            const value = line.substring(colonIndex + 1).trim();
+            html += `<dt>${parseMarkdownLinks(key)}</dt><dd>${parseMarkdownLinks(value)}</dd>`;
+          }
+        }
+
+        if (html === "") throw new Error("Bad format");
+
+        container.innerHTML = html;
+      } catch (err) {
+        container.style.display = "none";
+        emptyMsg.style.display = "block";
+      }
+    }
+
+    loadPlainTextSection("data/skills.txt", "skills-list", "no-skills");
+    loadPlainTextSection("data/experience.txt", "experience-list", "no-experience");
   });
 </script>
 </body>

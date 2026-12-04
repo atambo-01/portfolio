@@ -1,0 +1,9 @@
+Name: Alexandre Tambo
+Role: Mechanical engineering student building automation and monitoring systems for machines.
+Focus: Industrial automation, maintenance, lifting
+Based: Luanda, Angola
+Contact: Email: [alex.tambo.15432@gmail.com](mailto:alex.tambo.15432@gmail.com)
+Contact: Phone: +244 923 290 536
+Contact: GitHub: [https://github.com/atambo-01](https://github.com/atambo-01)
+Contact: cv (pdf): [download](cv/index.html)
+Bio: I’m a mechanical engineering student who also writes the software for machines. I work on PLC control, sensor-based condition monitoring and lift planning, and I draw it all in CAD. I finished the 42 school software development course, so I’m comfortable in C, Linux and networking.

@@ -1,39 +1,94 @@
-.back-link { font-size: .9rem; text-decoration: none; }
-.meta-block {
-margin: 1.5rem 0;
-padding: .8rem 1rem;
-border-left: 3px solid var(--accent);
-background: var(--soft);
-font-size: .95rem;
-}
-.external-links { display: flex; gap: 1rem; margin-top: 1.5rem; font-weight: 500; }
-footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--soft); color: var(--muted); font-size: .9rem; }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hydraulic Power Unit (HPU) Condition Monitoring System – Alexandre Tambo</title>
+<style>
+  :root {
+    --bg: #f7f8fa;
+    --ink: #1b2330;
+    --muted: #556070;
+    --line: #1b2330;
+    --soft: #d5dae2;
+    --accent: #1f4fd8;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f141c;
+      --ink: #e6eaf0;
+      --muted: #9aa5b5;
+      --line: #e6eaf0;
+      --soft: #2a3342;
+      --accent: #7aa2ff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  a { color: var(--accent); }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  h1 { font-size: 1.8rem; line-height: 1.2; margin: 1rem 0 .25rem; letter-spacing: -.01em; }
+  h2 { font-size: 1.2rem; margin: 2rem 0 .5rem; }
+  p { margin: 0 0 1rem; }
+  ul { margin: 0 0 1rem; padding-left: 1.25rem; }
+  li { margin-bottom: .4rem; }
 
+  .back-link { font-size: .9rem; text-decoration: none; display: inline-block; }
+  .meta-block {
+    margin: 1.5rem 0;
+    padding: .8rem 1rem;
+    border-left: 3px solid var(--accent);
+    background: var(--soft);
+    font-size: .95rem;
+  }
+  .external-links { display: flex; gap: 1rem; margin-top: 1.5rem; font-weight: 500; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--soft); color: var(--muted); font-size: .9rem; }
+</style>
+</head>
+<body>
+<main>
 
-← Back to Portfolio
+  <a href="../index.html" class="back-link">← Back to Portfolio</a>
 
-<h2>System Architecture</h2>
-<p>The monitoring rig continuously samples key physical properties from the hydraulic system:</p>
-<ul>
-  <li><strong>Differential Pressure Transducers (4–20 mA):</strong> Installed across the inline high-pressure filter element to track pressure drop ($\Delta P$).</li>
-  <li><strong>Oil Temperature & Reservoir Level (PT100 / Float Switch):</strong> Monitored to prevent thermal breakdown of hydraulic fluid and detect tank leakage.</li>
-  <li><strong>Vibration Sensor (Piezoelectric Accelerometer):</strong> Mounted on the pump housing to monitor axial and radial vibration profiles.</li>
-</ul>
+  <h1>Hydraulic Power Unit (HPU) Condition Monitoring System</h1>
 
-<h2>Data Acquisition & Logic</h2>
-<p>Signals are captured via RS485 Modbus RTU and processed by an ESP32 microcontroller acting as an edge node:</p>
-<ul>
-  <li><strong>Filter Clogging Alert:</strong> Triggers an early warning when differential pressure exceeds $2.5\text{ bar}$, signaling required maintenance before the bypass valve opens.</li>
-  <li><strong>Thermal Interlock:</strong> Sends a digital trip signal to the main pump contactor if oil temperature passes $65^\circ\text{C}$.</li>
-  <li><strong>Telemetry:</strong> Published via MQTT over Ethernet/Wi-Fi to an on-premise Grafana engine for live trend visualization and logging.</li>
-</ul>
+  <div class="meta-block">
+    <div><strong>Tools:</strong> ESP32, MAX31855, Pressure Transducers, MQTT, Node-RED</div>
+    <div><strong>Status:</strong> In progress</div>
+  </div>
 
-<h2>Mechanical & CAD Documentation</h2>
-<p>Detailed 2D schematics of the modified hydraulic manifold were drafted in AutoCAD, including mounting brackets engineered for mechanically isolated accelerometer placement on the pump housing.</p>
+  <section>
+    <h2>Overview</h2>
+    <p>Designing and implementing a retrofitted condition-monitoring rig for an industrial Hydraulic Power Unit (HPU). The system tracks oil temperature, line pressure, and pump vibration to predict component wear before failure occurs.</p>
 
-<div class="external-links">
-  <a href="#" target="_blank" rel="noopener">GitHub Repository</a>
-  <a href="#" target="_blank" rel="noopener">Schematics & CAD (PDF)</a>
-  <a href="#" target="_blank" rel="noopener">Demo Video</a>
-</div>
+    <h2>System Architecture</h2>
+    <p>The monitoring rig continuously samples key physical properties from the hydraulic system:</p>
+    <ul>
+      <li><strong>Differential Pressure Transducers (4–20 mA):</strong> Installed across the inline high-pressure filter element to track pressure drop (&Delta;P).</li>
+      <li><strong>Oil Temperature &amp; Reservoir Level (PT100 / Float Switch):</strong> Monitored to prevent thermal breakdown of hydraulic fluid and detect tank leakage.</li>
+      <li><strong>Vibration Sensor (Piezoelectric Accelerometer):</strong> Mounted on the pump housing to monitor axial and radial vibration profiles.</li>
+    </ul>
 
+    <h2>Data Processing &amp; Dashboard</h2>
+    <p>An ESP32 microcontroller collects sensor data and streams JSON payload telemetries over MQTT. Node-RED parses the feeds and presents real-time data visualisations, pushing alerts if limits are exceeded.</p>
+
+    <div class="external-links">
+      <a href="#" target="_blank" rel="noopener">GitHub Repository</a>
+      <a href="#" target="_blank" rel="noopener">Documentation (PDF)</a>
+    </div>
+  </section>
+
+  <footer>
+    <a href="../index.html" class="back-link">← Back to Portfolio</a>
+  </footer>
+
+</main>
+</body>
+</html>
